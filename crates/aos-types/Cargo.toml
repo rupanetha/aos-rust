@@ -1,0 +1,18 @@
+[package]
+name = "aos-types"
+version = "0.1.0"
+edition = "2021"
+description = "Core types and data structures for AOS Rust implementation"
+license = "MIT OR Apache-2.0"
+
+[features]
+default = ["std"]
+std = ["serde/std", "serde_json/std", "thiserror/std"]
+
+[dependencies]
+serde = { workspace = true }
+serde_json = { workspace = true }
+thiserror = { workspace = true }
+
+[target.'cfg(target_arch = "wasm32")'.dependencies]
+wasm-bindgen = { workspace = true }

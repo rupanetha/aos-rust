@@ -1,0 +1,59 @@
+[package]
+name = "aos-rust"
+version = "0.1.0"
+edition = "2024"
+
+# [workspace]
+# members = [
+#     "crates/aos-types",
+#     "crates/aos-core", 
+#     "crates/aos-wasm",
+#     "crates/aos-handlers",
+#     "crates/aos-memory",
+#     "crates/aos-macros",
+#     "crates/aos-sdk",
+#     "examples/simple-echo",
+#     "examples/token-contract",
+#     "examples/chat-room",
+#     "examples/game-state",
+# ]
+# resolver = "2"
+
+[workspace.dependencies]
+# Serialization
+serde = { version = "1.0", features = ["derive"], default-features = false }
+serde_json = { version = "1.0", default-features = false, features = ["alloc"] }
+
+# WASM
+wasm-bindgen = "0.2"
+js-sys = "0.3"
+
+# Memory management for WASM
+wee_alloc = "0.4"
+
+# Error handling
+thiserror = "1.0"
+anyhow = "1.0"
+
+# Collections (no_std compatible)
+heapless = "0.8"
+indexmap = { version = "2.0", default-features = false }
+
+# Utilities
+uuid = { version = "1.0", features = ["v4"], default-features = false }
+rand = { version = "0.8", default-features = false, features = ["small_rng"] }
+
+# Crypto (for future use)
+sha2 = { version = "0.10", default-features = false }
+base64 = { version = "0.22", default-features = false }
+
+[profile.release]
+# Optimize for size and performance
+opt-level = "s"          # Optimize for size
+lto = true              # Link-time optimization
+codegen-units = 1       # Better optimization
+panic = "abort"         # Required for AOS compatibility
+strip = true            # Remove debug symbols
+
+[profile.dev]
+panic = "abort"         # Consistent panic behavior
